@@ -1,4 +1,6 @@
-import Chart from "chart.js/auto";
+import { BarController, BarElement, CategoryScale, Chart, Legend, LinearScale, Tooltip } from "chart.js";
+
+Chart.register(BarController, BarElement, CategoryScale, LinearScale, Legend, Tooltip);
 
 function getContextById(id: string) {
   const context = document.querySelector<HTMLCanvasElement>(`#${id}`)?.getContext("2d");

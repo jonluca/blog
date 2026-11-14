@@ -1,0 +1,22 @@
+.abstractionLayer {
+  min-height: 30px;
+  margin: 10px auto;
+  align-items: center;
+  color: #ffffff;
+  text-align: center;
+  width: 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.firstAl {
+  background-color: #45a995;
+}
+
+.secondAl {
+  background-color: #378f76;
+}
+
+.thirdAl {
+  background-color: #214d3c;
+}

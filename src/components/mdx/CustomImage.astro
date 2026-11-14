@@ -1,5 +1,6 @@
 ---
 import { fileImageDimensions, sourceImageDimensions } from "../../lib/image-dimensions";
+import { articleImageSizes, getResponsiveImage } from "../../lib/responsive-images";
 
 interface Props {
   alt?: string;
@@ -12,6 +13,8 @@ interface Props {
   height?: number | string;
   loading?: "eager" | "lazy";
   src?: string;
+  srcset?: string;
+  sizes?: string;
   style?: string | Record<string, string>;
   width?: number | string;
   [key: string]: unknown;
@@ -53,11 +56,14 @@ const {
   height,
   loading = "lazy",
   src,
+  srcset,
+  sizes,
   style,
   width,
   ...imageProps
 } = Astro.props;
 const resolvedSource = resolveImageSource(src, file);
+const responsiveImage = srcset ? undefined : getResponsiveImage(resolvedSource);
 const dimensions = fileImageDimensions[file ?? ""] ?? (resolvedSource ? sourceImageDimensions[resolvedSource] : undefined);
 const containerClass = `centered-image-container ${className || htmlClass || ""}`.trim();
 ---
@@ -65,11 +71,13 @@ const containerClass = `centered-image-container ${className || htmlClass || ""}
 <div class={containerClass}>
   <img
     {...imageProps}
-    src={resolvedSource}
+    src={responsiveImage?.src ?? resolvedSource}
+    srcset={srcset ?? responsiveImage?.srcset}
+    sizes={sizes ?? (responsiveImage ? articleImageSizes : undefined)}
     alt={alt || footnote || ""}
     class="centered-image"
-    width={width ?? dimensions?.width}
-    height={height ?? dimensions?.height}
+    width={width ?? responsiveImage?.width ?? dimensions?.width}
+    height={height ?? responsiveImage?.height ?? dimensions?.height}
     loading={loading}
     decoding={decoding}
     fetchpriority={fetchPriority}

@@ -13,26 +13,23 @@
     "deploy": "pnpm build && wrangler deploy --config wrangler.jsonc",
     "start": "astro preview",
     "images:sync": "tsx scripts/generate-image-dimensions.ts",
-    "upload:file": "tsx scripts/upload-asset.ts"
+    "upload:file": "tsx scripts/upload-asset.ts",
+    "images:optimize": "tsx scripts/generate-image-variants.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.5",
     "@aws-sdk/client-s3": "^3.1168.0",
-    "@tailwindcss/postcss": "4.3.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "26.6.6",
     "astro": "^7.4.11",
-    "autoprefixer": "^10.6.2",
     "chart.js": "4.6.1",
-    "cssnano": "^9.9.0",
     "cytoscape": "^3.35.0",
     "dotenv": "^18.0.10",
     "esbuild": "0.28.2",
     "glob": "^14.0.6",
     "oxfmt": "^0.78.0",
     "oxlint": "^1.93.0",
-    "postcss": "^8.5.32",
-    "postcss-import": "^17.0.1",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@6.0.2",
@@ -43,14 +40,6 @@
     "@astrojs/check": "^0.9.12",
     "@typescript/native": "npm:typescript@7.0.2",
     "knip": "^6.45.1"
-  },
-  "postcss": {
-    "plugins": {
-      "postcss-import": {},
-      "@tailwindcss/postcss": {},
-      "autoprefixer": {},
-      "cssnano": {}
-    }
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0",

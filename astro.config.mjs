@@ -11,7 +11,8 @@ export default defineConfig({
   },
   build: {
     format: "file",
-    // Avoid a render-blocking request for the site's single compact stylesheet.
+    // Avoid an extra render-blocking request on first visits.
+    // MDX stylesheet imports still keep article-specific CSS on its own page.
     inlineStylesheets: "always",
   },
   integrations: [mdx()],
