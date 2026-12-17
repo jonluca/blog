@@ -9,7 +9,7 @@
     "typecheck": "astro check && tsc --noEmit",
     "knip": "knip",
     "test": "tsx --test src/lib/*.test.ts",
-    "build": "astro build",
+    "build": "node --version && astro build",
     "deploy": "pnpm build && wrangler deploy --config wrangler.jsonc",
     "start": "astro preview",
     "images:sync": "tsx scripts/generate-image-dimensions.ts",
@@ -34,6 +34,13 @@
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "wrangler": "^4.162.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
   },
   "packageManager": "pnpm@12.3.4",
   "devDependencies": {
